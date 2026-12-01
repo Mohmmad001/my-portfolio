@@ -158,3 +158,21 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Hide horizontal scrollbar */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Hide scrollbar on mobile */
+@media (max-width: 768px) {
+  body {
+    scrollbar-width: none;
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}

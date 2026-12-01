@@ -168,6 +168,16 @@
   color: #a78bfa;
 }
 
+.desktop-notice {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  margin-top: -25px;
+  margin-bottom: 35px;
+  letter-spacing: 0.3px;
+  opacity: 0.8;
+}
+
 .project video, .project .demo, .project .github {
 }
 .project .demo:active, .project .github:active, .github-cta .github:active {

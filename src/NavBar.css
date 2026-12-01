@@ -1,0 +1,120 @@
+.Header {
+  background-color: var(--header-color);
+  height: 60px;
+  width: 100%;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  box-sizing: border-box;
+  animation: header 1.2s ease-out 0s none normal;
+}
+
+@keyframes header {
+  from {
+    transform: translateY(-65px);
+  }
+  to {
+    transform: translateY(0px);
+  }
+}
+
+.Nav-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 400px;
+  height: 34px;
+
+  background-color: var(--header-color);
+  border-radius: 30px;
+  box-shadow: 0px 0px 12px 1px white;
+}
+
+.Nav-bar a {
+  text-decoration: none;
+  color: white;
+}
+
+.logo {
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.logo img {
+  pointer-events: none;
+  width: 100px;
+  height: 100px;
+  scale: 2;
+  mix-blend-mode: difference;
+  padding: 5px;
+}
+
+.Nav-bar a:hover {
+  color: #8060ff;
+}
+
+.Socials {
+  display: flex;
+  gap: 20px;
+}
+
+.Socials {
+  position: relative;
+  z-index: 10;
+}
+
+.Socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.Socials a {
+  color: white;
+  display: flex;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.Socials a:hover {
+  color: #8060ff;
+  transform: scale(1.12);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.Socials svg {
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.Projects a {
+  position: relative;
+  z-index: 100;
+}
+
+@media (max-width: 500px) {
+  .Header {
+    padding: 0 10px;
+  }
+
+  .Nav-bar {
+    font-size: 14px;
+  }
+
+  .Socials {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 525px) {
+  .logo img { width: 40px; height: 40px; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .Header, .Nav-bar a, .Socials a { animation: none; transition: none; }
+}

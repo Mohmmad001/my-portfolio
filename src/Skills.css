@@ -1,0 +1,158 @@
+.skills-sec {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.skills-sec img {
+  width: 500px;
+  height: 300px;
+  scale: 2;
+  mix-blend-mode: lighten;
+}
+
+.skills-sec .title {
+  font-size: 50px;
+  color: transparent;
+  background: var(--title-gradient);
+  background-clip: text;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.skills-sec .desc {
+  color: lightgray;
+}
+
+/* Icon size and color (moved here from inline styles so they can change on small screens) */
+.skills-sec .title svg {
+  color: #8b7bff;
+  width: 75px;
+  height: 90px;
+}
+
+.title img {
+  width: 100px;
+  height: 100px;
+}
+
+.brain-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* Skills marquee */
+
+.skills-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 32%;
+  height: 100px;
+  overflow: hidden;
+  left: 35%;
+  top: 90px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+.skills-list {
+  mix-blend-mode: lighten;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: max-content;
+  flex-shrink: 0;
+  animation: skillMove 10s linear infinite;
+}
+
+.skills-list img {
+  width: 50px;
+  height: 50px;
+  margin-right: 20px;
+  transition: filter 0.3s ease;
+}
+
+/* Pause animation when hovering an image */
+.skills-list:has(img:hover) {
+  animation-play-state: paused;
+}
+
+.skills-list:has(img:hover) img:not(:hover) {
+  filter: grayscale(100%);
+}
+
+/* Keep hovered image colorful */
+
+.skills-list img:hover {
+  filter: grayscale(0%);
+}
+
+@keyframes skillMove {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Smaller screens: stack the three parts (the row needs about 1300px) */
+@media (max-width: 1300px) {
+  /* The icon marquee is very wide, so without this the section grows past the screen */
+  .skills {
+    width: 100%;
+  }
+
+  .skills-sec {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .skills-sec img {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    scale: 1;
+  }
+
+  .brain-sec {
+    gap: 0;
+    align-items: center;
+  }
+
+  .skills-sec .desc {
+    max-width: 460px;
+    padding: 0 16px;
+  }
+
+  .skills-wrapper {
+    width: min(420px, 80%);
+    left: 0;
+    margin: 0 auto;
+    top: 40px;
+  }
+}
+
+@media (max-width: 500px) {
+  .skills-sec .title {
+    font-size: 34px;
+  }
+
+  .skills-sec .title svg {
+    width: 45px;
+    height: 50px;
+  }
+}

@@ -1,0 +1,115 @@
+.portfolio-contact {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  color: white;
+  padding: 60px 20px;
+  scale: 1.2;
+}
+
+.portfolio-contact-heading {
+  text-align: center;
+  max-width: 650px;
+}
+
+.portfolio-contact-heading h1 {
+  font-size: 55px;
+  margin-bottom: 15px;
+  color: transparent;
+  background: var(--title-gradient);
+  background-clip: text;
+}
+
+.portfolio-contact-heading p {
+  color: lightgray;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.portfolio-contact-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.portfolio-contact-links a {
+  width: 190px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+
+  background: rgba(80, 58, 183, 0.12);
+  border: 1px solid rgba(100, 50, 200, 0.5);
+  border-radius: 15px;
+
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.portfolio-contact-links a svg {
+  font-size: 35px;
+  color: #8060ff;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.portfolio-contact-links a:hover {
+  transform: translateY(-4px);
+  background: rgba(80, 58, 183, 0.25);
+  border-color: purple;
+  box-shadow: 0 10px 30px rgba(80, 58, 183, 0.2);
+}
+
+.portfolio-contact-links a:hover svg {
+  color: white;
+  transform: scale(1.15);
+}
+
+.portfolio-contact-footer {
+  color: gray;
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  /* Scaling the section up makes it wider than the screen */
+  .portfolio-contact {
+    scale: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-contact-heading h1 {
+    font-size: 38px;
+  }
+
+  .portfolio-contact-heading p {
+    font-size: 15px;
+  }
+
+  .portfolio-contact-links {
+    gap: 15px;
+  }
+
+  .portfolio-contact-links a {
+    width: 140px;
+    height: 115px;
+  }
+}
+
+.portfolio-contact-links a:active { transform: translateY(-1px) scale(0.98); }
+.portfolio-contact-links a:focus-visible { outline: 2px solid #a78bfa; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-contact-links a, .portfolio-contact-links a svg { transition: none; }
+}

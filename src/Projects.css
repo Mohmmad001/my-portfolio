@@ -1,0 +1,178 @@
+.project-section {
+  display: flex;
+  flex-direction: column;
+  width: 82%;
+  margin: 0 auto;
+  gap: 70px;
+  align-items: center;
+}
+
+/* Individual project */
+.project {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+}
+
+.project:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.project .video {
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+}
+
+.project video {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.project video:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(130, 100, 255, 0.6);
+}
+
+/* Project information */
+.project .info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+}
+
+.info .title {
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+  width: 100%;
+}
+
+.info .project-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+  width: 100%;
+}
+
+.info .demo,
+.info .github {
+  color: white;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.info .demo:hover,
+.info .github:hover {
+  color: #a78bfa;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .project-section {
+    width: 90%;
+    gap: 55px;
+  }
+
+  .project,
+  .project:nth-child(even) {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .project .video,
+  .project .info {
+    width: 100%;
+  }
+
+  .project video {
+    max-width: 100%;
+  }
+
+  .info .title {
+    font-size: 32px;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+}
+
+.github,
+.demo {
+  border: 2px solid white;
+  border-radius: 10px;
+  width: 150px;
+  height: 30px;
+  text-align: center;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.github:hover,
+.demo:hover {
+  box-shadow: 0 4px 12px rgba(167, 139, 250, 0.22);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 500px) {
+  .project-section {
+    width: 92%;
+  }
+
+  .project video {
+    height: 220px;
+  }
+
+  .info .title {
+    font-size: 27px;
+  }
+
+  .info .project-desc {
+    font-size: 15px;
+  }
+}
+
+/* GitHub call-to-action at the end of the section */
+.github-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+}
+
+.github-cta .github {
+  color: white;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.github-cta .github:hover {
+  color: #a78bfa;
+}
+
+.project video, .project .demo, .project .github {
+}
+.project .demo:active, .project .github:active, .github-cta .github:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .project video, .project .demo, .project .github, .github-cta .github { transition: none; }
+}

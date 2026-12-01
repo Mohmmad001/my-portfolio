@@ -4,6 +4,19 @@
   box-sizing: border-box;
 }
 
+/* Hide horizontal scrollbar on all devices */
+html,
+body,
+#root {
+  overflow-x: hidden !important;
+  max-width: 100%;
+}
+
+/* Keep vertical scrolling enabled */
+body {
+  overflow-y: auto;
+}
+
 :root {
   --primary-color: #3498db;
   --header-color: rgba(51, 49, 71, 0.5);
@@ -159,20 +172,4 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Hide horizontal scrollbar */
-html,
-body {
-  overflow-x: hidden;
-  max-width: 100%;
-}
 
-/* Hide scrollbar on mobile */
-@media (max-width: 768px) {
-  body {
-    scrollbar-width: none;
-  }
-
-  body::-webkit-scrollbar {
-    display: none;
-  }
-}

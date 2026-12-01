@@ -14,6 +14,20 @@
   --title-gradient: linear-gradient(to right, #5b6cff, #b46bff);
 }
 
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  background: #000;
+}
+
 html {
   scroll-behavior: smooth;
 }

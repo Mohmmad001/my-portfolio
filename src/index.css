@@ -25,10 +25,7 @@ body,
   min-height: 100%;
 }
 
-body {
-  overflow-x: hidden;
-  background: #000;
-}
+
 
 html {
   scroll-behavior: smooth;
